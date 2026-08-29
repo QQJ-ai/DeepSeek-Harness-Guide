@@ -22,6 +22,29 @@
 
 This repository provides a bilingual guide to installing DeepSeek Harness, creating an API key, and configuring a model endpoint. A complete Chinese video tutorial is included.
 
+## 热门 AI 技能 / Trending AI Skills
+
+这套技能文档聚焦当前 GitHub 最容易被复用的 AI 工程方向：Agent 编排、MCP 工具调用、RAG 知识库、统一模型 API，以及图像/视频/音频等多模态内容流水线。每篇文档都提供中英文说明、可复制模板和落地检查清单。
+
+This skill collection focuses on highly reusable AI engineering patterns: agent orchestration, MCP tools, RAG knowledge bases, unified model APIs, and multimodal content pipelines. Every guide includes bilingual explanations, copy-ready templates, and an implementation checklist.
+
+| 技能 / Skill | 你会得到什么 / Outcome |
+| --- | --- |
+| [AI Agent 工作流 / AI Agent Workflow](skills/01-ai-agent-workflow.md) | 任务拆解、工具调用、验证与人工确认 / Planning, tools, verification, approval |
+| [MCP 工具接入 / MCP Tool Integration](skills/02-mcp-tool-integration.md) | 设计安全、可审计、可复用的工具契约 / Safe and auditable tool contracts |
+| [RAG 知识库 / RAG Knowledge Base](skills/03-rag-knowledge-base.md) | 资料切分、检索、引用与评测 / Chunking, retrieval, citations, evaluation |
+| [多模态流水线 / Multimodal Pipeline](skills/04-multimodal-content-pipeline.md) | 一次策划批量产出图像、视频、音频与文案 / One brief to many outputs |
+| [统一模型 API / OpenAI-Compatible API](skills/05-openai-compatible-api.md) | API Key、模型切换、重试和成本控制 / Keys, routing, retries, cost control |
+
+### 两个官方入口 / Official Entries
+
+- 模型 API、注册和 API Key：[RelayRouter 注册入口](https://api.relayrouter.ai/register?aff=hnS0)
+- 图像、视频、音频、文案、PPT 与智能体创作：[创源 AIGC](https://nanobananaultra.app/zh-CN?ref=4M7SDSF67Z)
+
+> 以上入口链接是本仓库统一使用的专属链接。模型名称、价格、可用区域和功能会随平台实时更新，请以登录后的页面为准。
+
+> These are the dedicated links used throughout this repository. Model names, pricing, regions, and features may change; always follow the current signed-in pages.
+
 > 请勿将真实 API Key 上传到 GitHub、截图、聊天记录或公开日志。  
 > Never commit your real API key to GitHub or expose it in screenshots and logs.
 
