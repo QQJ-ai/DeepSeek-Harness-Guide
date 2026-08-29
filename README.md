@@ -1,239 +1,185 @@
 <div align="center">
 
-# DeepSeek Harness 安装配置教程
+# DeepSeek Harness Starter Kit
 
-### Installation & Configuration Guide · 中文 / English
+### OpenAI-Compatible API Setup · Runnable Python Example · Video Guide · 中文 / English
 
-从安装到 API Key 配置，一步完成 DeepSeek Harness 接入。
+从 API Key 到第一条模型回复：一套可以直接复制、运行和排错的 DeepSeek Harness 入门工具包。
 
-[![注册并创建 API Key](https://img.shields.io/badge/注册并创建_API_Key-立即开始-4F46E5?style=for-the-badge&logo=keycdn&logoColor=white)](https://api.relayrouter.ai/register?aff=hnS0)
-[![观看视频教程](https://img.shields.io/badge/视频教程-仓库内观看-111827?style=for-the-badge&logo=youtube&logoColor=white)](https://api.relayrouter.ai/register?aff=hnS0)
+[![Release](https://img.shields.io/github/v/release/QQJ-ai/DeepSeek-Harness-Guide?style=for-the-badge&color=2563EB)](https://github.com/QQJ-ai/DeepSeek-Harness-Guide/releases/tag/v1.0.0)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](examples/python/quickstart.py)
+[![License](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)](LICENSE)
 
-**API 注册入口 / API Registration:**  
-**[https://api.relayrouter.ai/register?aff=hnS0](https://api.relayrouter.ai/register?aff=hnS0)**
+[快速开始](#5-分钟快速开始--5-minute-quickstart) · [视频教程](#视频教程--video-tutorial) · [配置模板](configs/provider.example.json) · [常见问题](docs/TROUBLESHOOTING.md)
+
+**[注册并创建 API Key](https://api.relayrouter.ai/register?aff=hnS0)** · **[进入 AI 内容创作平台](https://nanobananaultra.app/zh-CN?ref=4M7SDSF67Z)**
 
 </div>
 
 ---
 
-## 项目简介 / Overview
+## 为什么这个仓库值得收藏？ / Why Star This Repo?
 
-本仓库提供 DeepSeek Harness 的安装、API Key 创建与模型配置教程，并附带完整中文视频。完成配置后，你可以通过兼容 OpenAI API 的服务调用 DeepSeek 等模型。
+很多教程只告诉你“填写 API Key”，却没有提供可运行文件、环境变量模板和错误排查。本仓库把这些步骤整理成一个最小但完整的 Starter Kit：
 
-This repository provides a bilingual guide to installing DeepSeek Harness, creating an API key, and configuring a model endpoint. A complete Chinese video tutorial is included.
+- 可直接运行的 Python 示例 / Runnable Python example
+- 不包含真实密钥的 `.env.example`
+- OpenAI-compatible Provider 配置模板
+- DeepSeek Harness 中英文安装配置步骤
+- 401、404、429、超时等常见错误排查
+- 完整中文视频教程与 Release 下载
+- Agent、MCP、RAG 和多模态扩展学习资料
 
-## 热门 AI 技能 / Trending AI Skills
+This repository is a practical starter kit for connecting DeepSeek-compatible models through an OpenAI-compatible API. It is designed for beginners, developers, AI agents, coding assistants, and automation workflows.
 
-这套技能文档聚焦当前 GitHub 最容易被复用的 AI 工程方向：Agent 编排、MCP 工具调用、RAG 知识库、统一模型 API，以及图像/视频/音频等多模态内容流水线。每篇文档都提供中英文说明、可复制模板和落地检查清单。
+> 本项目是社区教程，不是 DeepSeek 官方项目。模型名称、Base URL、价格和可用区域请以登录后的平台控制台为准。
 
-This skill collection focuses on highly reusable AI engineering patterns: agent orchestration, MCP tools, RAG knowledge bases, unified model APIs, and multimodal content pipelines. Every guide includes bilingual explanations, copy-ready templates, and an implementation checklist.
+## 5 分钟快速开始 / 5-Minute Quickstart
 
-| 技能 / Skill | 你会得到什么 / Outcome |
+### 1. 注册并创建 API Key
+
+打开指定入口：[https://api.relayrouter.ai/register?aff=hnS0](https://api.relayrouter.ai/register?aff=hnS0)
+
+登录控制台后创建独立 API Key。建议给测试项目设置单独的额度与有效期，并立即将 Key 保存到密码管理器。
+
+### 2. 获取示例项目
+
+```bash
+git clone https://github.com/QQJ-ai/DeepSeek-Harness-Guide.git
+cd DeepSeek-Harness-Guide
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+### 3. 填写环境变量
+
+编辑 `.env`：
+
+```env
+RELAYROUTER_API_KEY=your_api_key_here
+RELAYROUTER_BASE_URL=https://your-api-base-url
+RELAYROUTER_MODEL=your-model-id
+```
+
+- `API Key`：使用控制台创建的密钥。
+- `Base URL`：复制控制台当前显示的 OpenAI-compatible API 地址。
+- `Model`：复制控制台当前可用模型列表里的模型 ID。
+
+### 4. 运行连接测试
+
+```bash
+python examples/python/quickstart.py
+```
+
+你也可以发送自己的问题：
+
+```bash
+python examples/python/quickstart.py "请用三点解释什么是 AI Agent"
+```
+
+如果正常输出模型回复，说明 API Key、Base URL 和模型名称均已配置成功。
+
+## DeepSeek Harness 配置 / Harness Configuration
+
+在 DeepSeek Harness 的 Provider 或 Model Settings 中填写：
+
+| 配置项 / Field | 推荐值 / Recommended Value |
 | --- | --- |
-| [AI Agent 工作流 / AI Agent Workflow](skills/01-ai-agent-workflow.md) | 任务拆解、工具调用、验证与人工确认 / Planning, tools, verification, approval |
-| [MCP 工具接入 / MCP Tool Integration](skills/02-mcp-tool-integration.md) | 设计安全、可审计、可复用的工具契约 / Safe and auditable tool contracts |
-| [RAG 知识库 / RAG Knowledge Base](skills/03-rag-knowledge-base.md) | 资料切分、检索、引用与评测 / Chunking, retrieval, citations, evaluation |
-| [多模态流水线 / Multimodal Pipeline](skills/04-multimodal-content-pipeline.md) | 一次策划批量产出图像、视频、音频与文案 / One brief to many outputs |
-| [统一模型 API / OpenAI-Compatible API](skills/05-openai-compatible-api.md) | API Key、模型切换、重试和成本控制 / Keys, routing, retries, cost control |
+| Provider | OpenAI Compatible / Custom OpenAI |
+| API Key | 控制台创建的 Key |
+| Base URL | 以控制台实时显示为准 |
+| Model | 以控制台实时模型 ID 为准 |
 
-### 两个官方入口 / Official Entries
-
-- 模型 API、注册和 API Key：[RelayRouter 注册入口](https://api.relayrouter.ai/register?aff=hnS0)
-- 图像、视频、音频、文案、PPT 与智能体创作：[创源 AIGC](https://nanobananaultra.app/zh-CN?ref=4M7SDSF67Z)
-
-> 以上入口链接是本仓库统一使用的专属链接。模型名称、价格、可用区域和功能会随平台实时更新，请以登录后的页面为准。
-
-> These are the dedicated links used throughout this repository. Model names, pricing, regions, and features may change; always follow the current signed-in pages.
-
-> 请勿将真实 API Key 上传到 GitHub、截图、聊天记录或公开日志。  
-> Never commit your real API key to GitHub or expose it in screenshots and logs.
+可参考仓库中的 [Provider JSON 模板](configs/provider.example.json)。不同版本的 DeepSeek Harness 字段名称可能不同，但核心参数保持一致。
 
 ## 视频教程 / Video Tutorial
 
-**[▶ 查看 DeepSeek Harness 安装配置教程](https://api.relayrouter.ai/register?aff=hnS0)**
+[![下载视频教程](https://img.shields.io/badge/Download-DeepSeek_Harness_Video-E11D48?style=for-the-badge&logo=youtube&logoColor=white)](https://github.com/QQJ-ai/DeepSeek-Harness-Guide/releases/download/v1.0.0/DeepSeek.Harness.mp4)
 
-仓库文件：`tutorials/DeepSeek-Harness-安装配置教程.mp4`
+- [打开 v1.0.0 Release 页面](https://github.com/QQJ-ai/DeepSeek-Harness-Guide/releases/tag/v1.0.0)
+- Release 附件：`DeepSeek.Harness.mp4`
+- 仓库内备份：`tutorials/DeepSeek-Harness-安装配置教程.mp4`
 
-> 如果 GitHub 无法在线播放，请点击视频文件右上角的 **Download raw file** 下载后观看。  
-> If GitHub cannot preview the video, use **Download raw file** and play it locally.
-
-## 配置流程 / Setup Flow
-
-```text
-注册账号 → 进入控制台 → 创建 API Key → 复制密钥
-    ↓
-安装并打开 DeepSeek Harness
-    ↓
-填写 API Base URL + API Key + Model
-    ↓
-保存配置 → 发起测试对话 → 完成
-```
+## 项目结构 / Repository Structure
 
 ```text
-Create account → Open console → Create API key → Copy the key
-    ↓
-Install and launch DeepSeek Harness
-    ↓
-Set API Base URL + API Key + Model
-    ↓
-Save → Send a test prompt → Done
+DeepSeek-Harness-Guide/
+├── .env.example                    # Environment variable template
+├── configs/
+│   └── provider.example.json       # OpenAI-compatible provider template
+├── docs/
+│   └── TROUBLESHOOTING.md          # Error diagnosis and fixes
+├── examples/python/
+│   └── quickstart.py               # Runnable connection example
+├── skills/                         # Agent, MCP, RAG and multimodal guides
+├── tutorials/                      # Video tutorial backup
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
 ```
 
-## 一、准备工作 / Prerequisites
+## 热门 AI 工程技能 / AI Engineering Skills
 
-- 一台可正常联网的 Windows、macOS 或 Linux 电脑
-- DeepSeek Harness 安装包或已安装的客户端
-- 可用的 API 账号和 API Key
-- 建议使用最新版本的浏览器与客户端
-
-You need a network-connected computer, the latest DeepSeek Harness client, and a valid API account with an API key.
-
-## 二、注册账号 / Create an Account
-
-1. 打开指定注册入口：  
-   [立即注册并创建 API Key](https://api.relayrouter.ai/register?aff=hnS0)
-2. 按页面提示填写账号信息并完成验证。
-3. 注册成功后登录平台控制台。
-
-English:
-
-1. Open the dedicated registration link:  
-   [Register and create an API key](https://api.relayrouter.ai/register?aff=hnS0)
-2. Complete the account information and verification.
-3. Sign in to the platform console.
-
-## 三、创建 API Key / Create an API Key
-
-1. 登录后进入左侧菜单中的 **API Key / 令牌管理**。
-2. 点击 **创建令牌 / Create Token**。
-3. 填写易于识别的名称，例如 `deepseek-harness`。
-4. 根据使用需求选择模型分组、额度或有效期；不确定时可保持平台默认值。
-5. 点击 **提交 / Create**。
-6. 立即复制生成的 API Key，并保存到密码管理器或安全的本地环境变量中。
-
-> API Key 通常只会完整显示一次。请不要将它写进 README、公开代码或前端页面。
-
-English:
-
-1. Open **API Key / Token Management** from the console sidebar.
-2. Select **Create Token**.
-3. Give it a recognizable name such as `deepseek-harness`.
-4. Choose the required model group, quota, and expiration, or retain the defaults.
-5. Select **Create**.
-6. Copy the generated key immediately and keep it in a password manager or secure environment variable.
-
-## 四、安装 DeepSeek Harness / Install DeepSeek Harness
-
-1. 获取与你的操作系统匹配的 DeepSeek Harness 安装包。
-2. 按安装向导完成安装并启动程序。
-3. 首次启动后打开 **Settings / 设置**。
-4. 找到 **Model Provider、API Provider** 或类似的模型服务配置区域。
-
-English:
-
-1. Download the DeepSeek Harness installer for your operating system.
-2. Follow the installer and launch the application.
-3. Open **Settings** after the first launch.
-4. Locate **Model Provider**, **API Provider**, or the equivalent configuration section.
-
-## 五、配置 API / Configure the API
-
-在 DeepSeek Harness 的模型服务设置中填写：
-
-| 配置项 / Field | 填写内容 / Value |
+| 技能 / Skill | 内容 / What You Learn |
 | --- | --- |
-| Provider | OpenAI Compatible / 自定义 OpenAI 兼容服务 |
-| API Key | 第三步创建的密钥 / The key created in Step 3 |
-| Base URL | 以平台控制台当前显示的 API 地址为准 |
-| Model | 从平台可用模型列表中选择 DeepSeek 模型 |
+| [AI Agent Workflow](skills/01-ai-agent-workflow.md) | 任务拆解、工具调用、验证与人工确认 |
+| [MCP Tool Integration](skills/02-mcp-tool-integration.md) | 安全、可审计的工具契约设计 |
+| [RAG Knowledge Base](skills/03-rag-knowledge-base.md) | 切分、检索、引用和质量评测 |
+| [Multimodal Pipeline](skills/04-multimodal-content-pipeline.md) | 图像、视频、音频和文案生产流程 |
+| [OpenAI-Compatible API](skills/05-openai-compatible-api.md) | 模型切换、重试、额度和成本控制 |
 
-Recommended configuration:
+## 常见问题 / Troubleshooting
 
-```env
-DEEPSEEK_API_KEY=your_api_key_here
-DEEPSEEK_BASE_URL=https://your-api-base-url
-DEEPSEEK_MODEL=your-deepseek-model
-```
+| 错误 / Error | 优先检查 / Check First |
+| --- | --- |
+| `401 Unauthorized` | API Key 是否完整、有效且没有空格 |
+| `404 Not Found` | Base URL、`/v1` 路径和模型 ID |
+| `429 Too Many Requests` | 额度、频率、并发与模型限流 |
+| Timeout | 网络、代理、超时设置和模型状态 |
 
-注意 / Notes:
+详细解决步骤见 [Troubleshooting Guide](docs/TROUBLESHOOTING.md)。
 
-- Base URL 与模型名称可能更新，请以登录后的控制台实时信息为准。
-- API Key 输入后应被掩码显示；不要把真实密钥粘贴到公开位置。
-- 如果客户端要求完整接口路径，请根据客户端说明决定是否需要追加 `/v1`。
-- Model names and endpoint addresses may change. Always use the values currently shown in your console.
+## API Key 安全 / Security
 
-## 六、保存并验证 / Save and Verify
-
-1. 保存配置并返回对话界面。
-2. 新建会话，选择刚配置的 DeepSeek 模型。
-3. 输入简单测试内容，例如：
-
-```text
-请用三句话介绍你自己。
-Introduce yourself in three sentences.
-```
-
-4. 如果模型正常返回内容，说明连接成功。
-5. 若失败，请检查 API Key、Base URL、模型名称、账户余额和网络状态。
-
-## 七、常见问题 / Troubleshooting
-
-### `401 Unauthorized` / 鉴权失败
-
-- 检查 API Key 是否完整，前后是否有空格。
-- 确认 Key 未被禁用或过期。
-- 重新创建一个 Key 后再测试。
-
-Check that the key is complete, active, and free of leading or trailing spaces.
-
-### `404 Not Found` / 接口不存在
-
-- 核对 Base URL 是否正确。
-- 检查客户端是否自动追加 `/v1`，避免重复路径。
-- 确认模型名称与控制台显示完全一致。
-
-Verify the Base URL, `/v1` path handling, and the exact model identifier.
-
-### `429 Too Many Requests` / 请求过多
-
-- 降低并发或请求频率。
-- 检查账户额度、模型限流和令牌配额。
-- 稍后重试。
-
-Reduce concurrency, review quota limits, and retry after a short wait.
-
-### 无响应或连接超时 / Timeout
-
-- 检查网络或代理设置。
-- 增加客户端超时时间。
-- 切换到当前可用的模型后重试。
-
-## 安全建议 / Security Best Practices
-
-- 使用环境变量保存密钥，不要硬编码到项目中。
-- 为不同设备或项目创建独立 API Key。
-- 设置合理的额度与有效期，定期轮换密钥。
+- 永远不要把真实 API Key 提交到 GitHub、README、前端代码或截图。
+- 为不同项目创建独立 Key，并设置合理额度和有效期。
 - 一旦怀疑泄露，立即禁用旧 Key 并创建新 Key。
+- 提交代码前检查 `.env` 是否被 `.gitignore` 排除。
 
-Use environment variables, separate keys per project, apply quota limits, rotate keys regularly, and revoke any compromised key immediately.
+## 相关平台 / Related Platforms
 
-## 快速入口 / Quick Access
-
-| 功能 / Action | 链接 / Link |
+| 用途 / Purpose | 入口 / Entry |
 | --- | --- |
-| 注册账号 / Register | [立即前往](https://api.relayrouter.ai/register?aff=hnS0) |
-| 创建 API Key / Create API Key | [打开平台](https://api.relayrouter.ai/register?aff=hnS0) |
-| 查看模型 / Browse Models | [进入控制台](https://api.relayrouter.ai/register?aff=hnS0) |
-| 开始配置 / Start Setup | [访问平台](https://api.relayrouter.ai/register?aff=hnS0) |
+| 模型 API、注册和 API Key | [RelayRouter 注册入口](https://api.relayrouter.ai/register?aff=hnS0) |
+| 图像、视频、音频、文案和 PPT 创作 | [创源 AIGC](https://nanobananaultra.app/zh-CN?ref=4M7SDSF67Z) |
+
+## 参与贡献 / Contributing
+
+欢迎提交错误修正、新版本截图、不同系统的安装说明和可复现的故障案例。开始前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+If this guide saved you time, consider starring the repository. Stars help more developers discover the tutorial.
 
 ---
 
 <div align="center">
 
-### Ready to connect DeepSeek Harness?
+**Install · Configure · Test · Build**
 
-**[注册账号并创建 API Key →](https://api.relayrouter.ai/register?aff=hnS0)**
-
-Install · Configure · Connect · Build
+[创建 API Key](https://api.relayrouter.ai/register?aff=hnS0) · [观看视频](https://github.com/QQJ-ai/DeepSeek-Harness-Guide/releases/tag/v1.0.0) · [开始 AI 创作](https://nanobananaultra.app/zh-CN?ref=4M7SDSF67Z)
 
 </div>

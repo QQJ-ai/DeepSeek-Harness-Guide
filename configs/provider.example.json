@@ -1,0 +1,7 @@
+{
+  "provider": "openai-compatible",
+  "apiKey": "${RELAYROUTER_API_KEY}",
+  "baseURL": "${RELAYROUTER_BASE_URL}",
+  "model": "${RELAYROUTER_MODEL}",
+  "timeoutSeconds": 60
+}
